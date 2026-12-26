@@ -1,0 +1,21 @@
+{
+  "name": "Best Food Mirande",
+  "short_name": "Best Food",
+  "icons": [
+    {
+      "src": "/favicon/web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/favicon/web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "theme_color": "#140303",
+  "background_color": "#140303",
+  "display": "standalone"
+}
