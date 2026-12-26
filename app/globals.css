@@ -1,0 +1,501 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #140303;
+  --color-maroon: #7a1212;
+  --color-gold: #f2b705;
+  --color-cream: #fff4de;
+  --font-display: "Lilita One", sans-serif;
+  --font-sans: "Inter Variable", sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: 3px;
+  }
+  em {
+    font-style: normal;
+    color: var(--color-gold);
+  }
+}
+
+@layer components {
+  .header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.6rem clamp(1rem, 4vw, 3rem);
+    background: linear-gradient(rgb(20 3 3 / 0.92), transparent);
+  }
+  .header > a {
+    flex: none;
+  }
+  .header img {
+    height: 3.6rem;
+    width: auto;
+    max-width: none;
+  }
+  .header nav {
+    display: flex;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    white-space: nowrap;
+    font-size: 0.875rem;
+    color: rgb(255 244 222 / 0.75);
+  }
+  .header nav a:hover {
+    color: var(--color-cream);
+  }
+  .order {
+    border: 1px solid rgb(242 183 5 / 0.6);
+    border-radius: 99px;
+    background: rgb(20 3 3 / 0.55);
+    backdrop-filter: blur(8px);
+    padding: 0.5rem 1.1rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+  }
+  .order:hover {
+    background: var(--color-gold);
+    color: var(--color-ink);
+  }
+
+  .cta {
+    display: inline-block;
+    border-radius: 99px;
+    background: var(--color-gold);
+    color: var(--color-ink);
+    font-weight: 800;
+    padding: 1rem 2.2rem;
+    box-shadow: 0 14px 40px rgb(242 183 5 / 0.25);
+    transition: transform 0.2s;
+  }
+  .cta:hover {
+    transform: translateY(-3px) scale(1.04);
+  }
+  .eyebrow {
+    color: var(--color-gold);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .headline,
+  .title {
+    font-family: var(--font-display);
+    line-height: 0.98;
+    text-transform: uppercase;
+  }
+  .headline {
+    font-size: clamp(2.4rem, min(5.2vw, 8.6svh), 5rem);
+  }
+  .title {
+    font-size: clamp(2.6rem, 7vw, 5.5rem);
+  }
+  .lead {
+    margin: 1rem 0 1.4rem;
+    color: rgb(255 244 222 / 0.7);
+  }
+
+  /* Hero: 3D burger behind a copy column (wide) or above it (portrait). */
+  .hero {
+    position: relative;
+    height: 100svh;
+    min-height: 34rem;
+    overflow: hidden;
+  }
+  .hero-word {
+    position: absolute;
+    inset: 17svh 0 auto;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 19vw;
+    line-height: 1;
+    white-space: nowrap;
+    color: transparent;
+    background: linear-gradient(rgb(242 183 5 / 0.22), rgb(122 18 18 / 0.05));
+    background-clip: text;
+    user-select: none;
+  }
+  .hero-glow {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 45%, rgb(255 110 20 / 0.28), transparent 38%),
+      radial-gradient(circle at 50% 60%, rgb(122 18 18 / 0.85), transparent 70%);
+  }
+  .hero-canvas,
+  .hero-flat {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+    cursor: grab;
+  }
+  .hero-canvas:active {
+    cursor: grabbing;
+  }
+  .hero-flat {
+    object-fit: contain;
+    padding: 12svh 1rem 38svh;
+  }
+  .labels {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    will-change: transform;
+  }
+  .label span {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transform: translateY(-50%);
+    white-space: nowrap;
+    font-family: var(--font-display);
+    font-size: clamp(0.72rem, 1.5vw, 1.25rem);
+    letter-spacing: 0.02em;
+  }
+  .label span::before {
+    content: "";
+    width: clamp(12px, 3.5vw, 60px);
+    height: 2px;
+    background: var(--color-gold);
+  }
+  .copy {
+    position: absolute;
+    z-index: 3;
+    inset: auto 0 calc(3svh + env(safe-area-inset-bottom));
+    padding: 0 1.25rem;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(24px);
+    transition:
+      opacity 0.45s,
+      transform 0.45s;
+  }
+  .copy.is-on {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+  /* Hidden chapters stay readable by screen readers but their links are not focusable. */
+  .copy:not(.is-on) a {
+    visibility: hidden;
+  }
+  .hint {
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    color: rgb(255 244 222 / 0.55);
+  }
+
+  .section {
+    max-width: 76rem;
+    margin: auto;
+    padding: 7rem 1.25rem;
+    text-align: center;
+  }
+  .orbit {
+    position: relative;
+    height: clamp(17rem, 42vw, 24rem);
+    perspective: 1100px;
+    transform-style: preserve-3d;
+    touch-action: pan-y;
+    user-select: none;
+    cursor: grab;
+  }
+  .orbit-floor {
+    position: absolute;
+    left: 50%;
+    top: 68%;
+    width: min(80vw, 54rem);
+    height: 34%;
+    translate: -50% 0;
+    border-radius: 50%;
+    border: 1px solid rgb(242 183 5 / 0.25);
+    background: radial-gradient(ellipse, rgb(122 18 18 / 0.7), transparent 70%);
+  }
+  .orbit-item {
+    position: absolute;
+    left: 50%;
+    top: 58%;
+    width: clamp(9rem, 22vw, 13rem);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    cursor: pointer;
+  }
+  .orbit-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 26px 24px rgb(0 0 0 / 0.65));
+  }
+  .orbit-item[aria-pressed="true"] img {
+    filter: drop-shadow(0 0 30px rgb(242 183 5 / 0.45)) drop-shadow(0 26px 24px rgb(0 0 0 / 0.65));
+  }
+  .orbit-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.75rem, 3vw, 2rem);
+    margin: 0.5rem 0 1.5rem;
+  }
+  .orbit-info > div {
+    width: min(30rem, 100%);
+    min-height: 7.5rem;
+  }
+  .orbit-info h3 {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+  .orbit-info p {
+    color: rgb(255 244 222 / 0.7);
+    font-size: 0.95rem;
+  }
+  .arrow {
+    flex: none;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    border: 1px solid rgb(255 244 222 / 0.25);
+    cursor: pointer;
+  }
+  .arrow:hover {
+    border-color: var(--color-gold);
+    color: var(--color-gold);
+  }
+  .offers {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 6rem;
+    text-align: left;
+  }
+  .offer {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1.75rem;
+    background: var(--color-maroon);
+    padding-bottom: 1.4rem;
+    transition: transform 0.15s;
+  }
+  .offer img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin-bottom: 1rem;
+  }
+  .offer strong {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .offer strong,
+  .offer span:last-child {
+    padding: 0 1.4rem;
+  }
+  .price {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    border-radius: 99px;
+    background: var(--color-gold);
+    color: var(--color-ink);
+    font-weight: 800;
+    padding: 0.35rem 0.9rem;
+  }
+
+  .infos {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+    text-align: left;
+  }
+  .photo {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 20.25rem);
+    transition: transform 0.15s;
+  }
+  .photo img {
+    width: 100%;
+    border-radius: 2rem;
+    box-shadow: 0 40px 80px rgb(0 0 0 / 0.6);
+  }
+  .photo span {
+    position: absolute;
+    bottom: 1.5rem;
+    left: -0.75rem;
+    border-radius: 99px;
+    background: var(--color-gold);
+    color: var(--color-ink);
+    font-weight: 800;
+    padding: 0.6rem 1.2rem;
+    rotate: -4deg;
+  }
+  .infos dl {
+    display: grid;
+    gap: 1px;
+    margin-top: 2rem;
+    background: rgb(255 244 222 / 0.12);
+  }
+  .infos dl > div {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1rem;
+    background: var(--color-ink);
+    padding: 1.1rem 0;
+  }
+  .infos dt {
+    color: var(--color-gold);
+    font-weight: 700;
+  }
+  .infos dd a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .infos dd a.big {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    text-decoration: none;
+  }
+  .takeaway {
+    margin-top: 1.25rem;
+    color: rgb(255 244 222 / 0.6);
+  }
+
+  .finale {
+    background: radial-gradient(ellipse at 50% 0, var(--color-maroon), transparent 70%);
+    padding: 7rem 1.25rem 0;
+    text-align: center;
+  }
+  .finale .cta {
+    margin-top: 2.5rem;
+    font-size: 1.125rem;
+  }
+  .legal-line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem 2rem;
+    margin-top: 6rem;
+    border-top: 1px solid rgb(255 244 222 / 0.12);
+    padding: 1.75rem 0 6rem;
+    font-size: 0.85rem;
+    color: rgb(255 244 222 / 0.6);
+  }
+}
+
+@media (min-width: 640px) {
+  .offers {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (min-width: 880px) {
+  .infos {
+    grid-template-columns: 1fr 1.3fr;
+  }
+}
+
+/* Side by side: large landscape screens and phones held sideways. */
+@media (min-width: 880px) and (min-aspect-ratio: 23/20), (max-height: 519px) and (min-aspect-ratio: 23/20) {
+  .hero-word {
+    inset: auto 0 2svh;
+    text-align: right;
+    padding-right: 2vw;
+  }
+  .hero-glow {
+    background:
+      radial-gradient(circle at 68% 48%, rgb(255 110 20 / 0.3), transparent 36%),
+      radial-gradient(circle at 68% 60%, rgb(122 18 18 / 0.85), transparent 66%);
+  }
+  .copy {
+    inset: 50% auto auto clamp(1.5rem, 6vw, 6rem);
+    width: min(44%, 36rem);
+    padding: 0;
+    text-align: left;
+    translate: 0 -46%;
+  }
+}
+
+@media (orientation: landscape) and (max-height: 519px) {
+  .hero {
+    min-height: 0;
+  }
+  .header img {
+    height: 2.8rem;
+  }
+  .headline {
+    font-size: 8.5svh;
+  }
+  .lead {
+    margin: 0.5rem 0 0.75rem;
+    font-size: 0.85rem;
+  }
+  .hint {
+    display: none;
+  }
+  .cta {
+    padding: 0.7rem 1.5rem;
+  }
+}
+
+/* The platform's floating order button sits bottom-right: keep the centred copy above it. */
+@media (max-aspect-ratio: 23/20), (max-width: 879px) and (min-height: 520px) {
+  body:has(> div[style*="z-index: 2147483000"]) .copy {
+    bottom: calc(86px + env(safe-area-inset-bottom));
+  }
+}
+
+/* On phones that button replaces the hero buttons. */
+@media (max-width: 639px) {
+  .header {
+    gap: 0.5rem;
+    padding-inline: 0.75rem;
+  }
+  .header img {
+    height: 2.75rem;
+  }
+  .header nav {
+    gap: 0.75rem;
+    font-size: 0.8rem;
+  }
+  .order {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.8rem;
+  }
+  .orbit-info h3 {
+    font-size: 1.7rem;
+  }
+  .lead {
+    margin-bottom: 0.9rem;
+    font-size: 0.9rem;
+  }
+  body:has(> div[style*="z-index: 2147483000"]) .copy .cta {
+    display: none;
+  }
+}
